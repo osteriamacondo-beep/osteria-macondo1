@@ -1,7 +1,8 @@
 
 document.addEventListener("DOMContentLoaded", function() {
     const ricerca = document.getElementById("ricerca-piatti");
-    const pulsanteLingua = document.getElementById("cambia-lingua");
+    const pulsanteIT = document.getElementById("lingua-it");
+    const pulsanteEN = document.getElementById("lingua-en");
     const filtro = document.getElementById("seleziona-allergene");
     const messaggio = document.getElementById("messaggio-ricerca");
     const tornaSu = document.getElementById("torna-su");
@@ -65,21 +66,21 @@ document.addEventListener("DOMContentLoaded", function() {
             });
         }
     });
-    document.querySelectorAll("main > section:not(#legenda-allergeni) > h2").forEach(function(titolo) {
-        const parteInglese = titolo.querySelector(".inglese");
-        if (!parteInglese) return;
-        const parteItaliana = Array.from(titolo.childNodes).filter(n => n.nodeType === Node.TEXT_NODE).map(n => n.textContent).join("").trim();
-        const testoInglese = parteInglese.textContent.replace(/^[\s•]+/, "").trim();
-        const nodoItaliano = document.createElement("span");
-        nodoItaliano.textContent = parteItaliana;
-        titolo.replaceChildren(nodoItaliano, parteInglese);
+  /* TRADUZIONE DELLE CATEGORIE RICHIUDIBILI */
+
+document.querySelectorAll(".categoria-menu > summary > h2").forEach(function(titolo) {
+
+    const italiano = titolo.textContent.trim().replace(/\s+/g, " ");
+
+    if (traduzioni[italiano]) {
         elementiTraducibili.push({
-            elemento: nodoItaliano,
-            italiano: parteItaliana,
-            inglese: testoInglese
+            elemento: titolo,
+            italiano: italiano,
+            inglese: traduzioni[italiano]
         });
-        parteInglese.style.display = "none";
-    });
+    }
+
+});
     const titoloAllergeni = document.querySelector("#legenda-allergeni > h2");
     if (titoloAllergeni) {
         elementiTraducibili.push({
@@ -139,7 +140,17 @@ document.addEventListener("DOMContentLoaded", function() {
     }
     function cambiaLingua() {
         document.documentElement.lang = lingua;
-        if (pulsanteLingua) pulsanteLingua.textContent = lingua === "it" ? "EN" : "IT";
+        const pulsanteMenu = document.querySelector("header .pulsante-menu");
+
+        if (pulsanteMenu) {
+            pulsanteMenu.textContent = lingua === "it"
+                ? "Scopri il menu ↓"
+                : "Discover the menu ↓";
+        }
+        pulsanteIT.classList.toggle("attiva", lingua === "it");
+        pulsanteEN.classList.toggle("attiva", lingua === "en");
+        pulsanteIT.setAttribute("aria-pressed", lingua === "it");
+        pulsanteEN.setAttribute("aria-pressed", lingua === "en");
         elementiTraducibili.forEach(function(traduzione) {
             traduzione.elemento.textContent = lingua === "it" ? traduzione.italiano : traduzione.inglese;
         });
@@ -213,12 +224,15 @@ document.addEventListener("DOMContentLoaded", function() {
         messaggio.hidden = trovati > 0;
     }
 }
-    if (pulsanteLingua) {
-        pulsanteLingua.addEventListener("click", function() {
-            lingua = lingua === "it" ? "en" : "it";
-            cambiaLingua();
-        });
-    }
+  pulsanteIT.addEventListener("click", function() {
+    lingua = "it";
+    cambiaLingua();
+});
+
+pulsanteEN.addEventListener("click", function() {
+    lingua = "en";
+    cambiaLingua();
+});
     if (ricerca) ricerca.addEventListener("input", filtraPiatti);
     if (filtro) filtro.addEventListener("change", filtraPiatti);
     if (tornaSu) {

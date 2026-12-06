@@ -786,3 +786,107 @@ section h2 {
     width: 100%;
     text-align: left;
 }
+/* SELETTORE DELLA LINGUA */
+
+.selettore-lingua {
+    display: flex;
+    border: 1px solid #D5BC91;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.selettore-lingua button {
+    background-color: #3B3028;
+    color: #F2E8D5;
+    border: none;
+    padding: 12px 22px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.selettore-lingua button.attiva {
+    background-color: #F2E8D5;
+    color: #3B3028;
+}
+
+.selettore-lingua button:focus-visible {
+    outline: 2px solid #D5BC91;
+    outline-offset: -3px;
+}
+/* GRAFICA IDENTICA IN ITALIANO E INGLESE */
+
+.info-piatto > h3,
+.info-piatto > .titolo-inglese {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: bold;
+    font-style: normal;
+    color: #F2E8D5;
+    line-height: 1.4;
+    margin: 0;
+}
+
+.info-piatto > .descrizione,
+.info-piatto > .inglese {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    font-style: normal;
+    color: #F2E8D5;
+    line-height: 1.5;
+    margin: 14px 0 8px;
+}
+
+.piatto .numeri-allergeni {
+    color: #F2E8D5;
+}
+
+.tipo-carne h4,
+.tipo-carne .titolo-inglese {
+    font-family: Georgia, serif;
+    font-size: 17px;
+    font-weight: bold;
+    font-style: normal;
+    color: #F2E8D5;
+    margin: 0;
+}
+
+/* VERSIONE SMARTPHONE */
+
+@media (max-width: 600px) {
+    .info-piatto > h3,
+    .info-piatto > .titolo-inglese {
+        font-size: 18px;
+    }
+
+    .info-piatto > .descrizione,
+    .info-piatto > .inglese {
+        font-size: 13px;
+    }
+}
+/* INGREDIENTI IDENTICI IN ITALIANO E INGLESE */
+
+.info-piatto > .descrizione,
+.info-piatto > .inglese:not(.titolo-inglese) {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: normal;
+    font-style: normal;
+    color: #F2E8D5;
+    line-height: 1.5;
+    letter-spacing: normal;
+    margin: 14px 0 8px;
+    text-align: left;
+}
+
+/* VERSIONE SMARTPHONE */
+
+@media (max-width: 600px) {
+    .info-piatto > .descrizione,
+    .info-piatto > .inglese:not(.titolo-inglese) {
+        font-size: 13px;
+    }
+}
