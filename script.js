@@ -157,23 +157,62 @@ document.addEventListener("DOMContentLoaded", function() {
             scheda.open = codice === lingua;
         });
     }
-    function filtraPiatti() {
-        const testo = ricerca ? ricerca.value.toLowerCase().trim() : "";
-        const allergene = filtro ? filtro.value : "";
-        let trovati = 0;
-        piatti.forEach(function(piatto) {
-            const contenuto = piatto.textContent.toLowerCase();
-            const corrisponde = contenuto.includes(testo);
-            const dati = piatto.getAttribute("data-allergeni");
-            const allergeni = dati ? dati.split(",").map(n => n.trim()) : [];
-            const sconosciuti = !dati || dati === "da-verificare";
-            const escluso = allergene !== "" && (sconosciuti || allergeni.includes(allergene));
-            const visibile = corrisponde && !escluso;
-            piatto.style.display = visibile ? "" : "none";
-            if (visibile) trovati++;
+   function filtraPiatti() {
+    const testo = ricerca ? ricerca.value.toLowerCase().trim() : "";
+    const allergene = filtro ? filtro.value : "";
+    const ricercaAttiva = testo !== "" || allergene !== "";
+    const categorie = document.querySelectorAll(".categoria-menu");
+
+    let trovati = 0;
+
+    // Filtra i singoli piatti
+    piatti.forEach(function(piatto) {
+        const contenuto = piatto.textContent.toLowerCase();
+        const corrisponde = contenuto.includes(testo);
+
+        const dati = piatto.getAttribute("data-allergeni");
+        const allergeni = dati ? dati.split(",").map(n => n.trim()) : [];
+        const sconosciuti = !dati || dati === "da-verificare";
+
+        const escluso = allergene !== "" &&
+            (sconosciuti || allergeni.includes(allergene));
+
+        const visibile = corrisponde && !escluso;
+
+        piatto.style.display = visibile ? "" : "none";
+
+        if (visibile) trovati++;
+    });
+
+    // Apre automaticamente le categorie con risultati
+    categorie.forEach(function(categoria) {
+        const sezione = categoria.closest("section");
+
+        const piattiVisibili = Array.from(
+            categoria.querySelectorAll(".piatto")
+        ).some(function(piatto) {
+            return piatto.style.display !== "none";
         });
-        if (messaggio) messaggio.hidden = trovati > 0;
+
+        if (ricercaAttiva) {
+            categoria.open = piattiVisibili;
+
+            if (sezione) {
+                sezione.style.display = piattiVisibili ? "" : "none";
+            }
+        } else {
+            categoria.open = false;
+
+            if (sezione) {
+                sezione.style.display = "";
+            }
+        }
+    });
+
+    if (messaggio) {
+        messaggio.hidden = trovati > 0;
     }
+}
     if (pulsanteLingua) {
         pulsanteLingua.addEventListener("click", function() {
             lingua = lingua === "it" ? "en" : "it";

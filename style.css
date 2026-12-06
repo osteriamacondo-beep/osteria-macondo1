@@ -771,3 +771,18 @@ section h2 {
     margin: 8px 0;
     color: #DFC3B1;
 }
+/* ELIMINAZIONE FOTO DEI PIATTI */
+
+.piatto img {
+    display: none;
+}
+
+.piatto {
+    gap: 0;
+    padding: 20px;
+}
+
+.info-piatto {
+    width: 100%;
+    text-align: left;
+}
