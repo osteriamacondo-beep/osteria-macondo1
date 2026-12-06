@@ -226,6 +226,41 @@ document.addEventListener("DOMContentLoaded", function() {
             window.scrollTo({top: 0, behavior: "smooth"});
         });
     }
+    /* APERTURA AUTOMATICA DELLE CATEGORIE
+       DAI PULSANTI DI NAVIGAZIONE */
+
+    document.querySelectorAll('nav a[href^="#"], .pulsante-menu[href^="#"]').forEach(function(link) {
+        link.addEventListener("click", function(evento) {
+
+            const id = link.getAttribute("href");
+            const sezione = document.getElementById(id.substring(1));
+
+            if (!sezione) return;
+
+            evento.preventDefault();
+
+            // Azzera eventuali ricerche e filtri
+            if (ricerca) ricerca.value = "";
+            if (filtro) filtro.value = "";
+
+            filtraPiatti();
+
+            // Apre la categoria selezionata
+            const categoria = sezione.querySelector(".categoria-menu");
+
+            if (categoria) {
+                categoria.open = true;
+            }
+
+            // Scorre fino alla categoria
+            sezione.scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        });
+    });
+
     cambiaLingua();
     filtraPiatti();
 });
+
