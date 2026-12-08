@@ -905,12 +905,16 @@ section h2 {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
+    gap: 25px;
+    box-sizing: border-box;
 }
 
-.foto-pasta {
-    width: 35%;
-    max-width: 230px;
+.banner-pasta .foto-pasta {
+    display: block;
+    width: 50%;
+    max-width: 450px;
+    height: auto;
+    flex-shrink: 0;
     aspect-ratio: 1 / 1;
     object-fit: cover;
     border-radius: 12px;
@@ -943,23 +947,30 @@ body:has(#lingua-en.attiva) .pasta-en {
 @media (max-width: 600px) {
 
     .banner-pasta {
-        gap: 12px;
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
     }
 
-   .foto-pasta {
-    width: 80%;
-    max-width: 400px;
-    aspect-ratio: 1 / 1;
-    object-fit: cover;
-    border-radius: 12px;
-}
+    .banner-pasta .foto-pasta {
+        width: 100%;
+        max-width: 100%;
+        height: auto;
+        aspect-ratio: 1 / 1;
+    }
+
+    .testo-pasta {
+        width: 100%;
+    }
 
     .testo-pasta h2 {
-        font-size: 1.3rem;
+        font-size: 1.8rem;
+        margin: 0 0 12px;
     }
 
     .testo-pasta p {
-        font-size: 0.9rem;
+        font-size: 1rem;
+        line-height: 1.5;
     }
 
 }
