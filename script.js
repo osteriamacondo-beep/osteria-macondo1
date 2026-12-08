@@ -277,4 +277,3 @@ pulsanteEN.addEventListener("click", function() {
     cambiaLingua();
     filtraPiatti();
 });
-

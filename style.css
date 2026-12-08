@@ -890,3 +890,76 @@ section h2 {
         font-size: 13px;
     }
 }
+.numeri-allergeni {
+    display: inline-block;
+    font-size: 0.75em;
+    font-weight: normal;
+    vertical-align: super;
+    line-height: 1;
+    margin-left: 5px;
+    white-space: nowrap;
+}
+/* BANNER PASTA FATTA IN CASA */
+
+.banner-pasta {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.foto-pasta {
+    width: 35%;
+    max-width: 230px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.testo-pasta {
+    flex: 1;
+    min-width: 0;
+    text-align: center;
+}
+
+/* Lingua italiana predefinita */
+
+.pasta-en {
+    display: none;
+}
+
+/* Visualizzazione in inglese */
+
+body:has(#lingua-en.attiva) .pasta-it {
+    display: none;
+}
+
+body:has(#lingua-en.attiva) .pasta-en {
+    display: block;
+}
+
+/* Adattamento per smartphone */
+
+@media (max-width: 600px) {
+
+    .banner-pasta {
+        gap: 12px;
+    }
+
+   .foto-pasta {
+    width: 80%;
+    max-width: 400px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+    .testo-pasta h2 {
+        font-size: 1.3rem;
+    }
+
+    .testo-pasta p {
+        font-size: 0.9rem;
+    }
+
+}
